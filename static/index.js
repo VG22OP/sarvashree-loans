@@ -82,7 +82,6 @@ function unlockSite() {
 let lastSentAt = 0;
 let pendingPosition = null;
 let sendTimer = null;
-let announcedLive = false;
 let watchId = null;
 
 function queueAreaUpdate(position) {
@@ -128,10 +127,6 @@ async function sendAreaUpdate() {
     }
 
     unlockSite();
-    if (!announcedLive) {
-      announcedLive = true;
-      showAreaStatus("Sharing your live location for the next hour. Close this page any time to stop.");
-    }
   } catch (error) {
     showAreaStatus(`${error.message} Live updates paused.`);
   }

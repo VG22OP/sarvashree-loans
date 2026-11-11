@@ -191,6 +191,9 @@ class HttpContractTests(unittest.TestCase):
         self.assertIn("followed live for one hour per visit", html)
         self.assertIn("held in memory only", html)
         self.assertIn("showAreaStatus(", script)
+        # The sharing announcement floats over page content; the disclosure
+        # already lives in the consent gate and footer, so it must not return.
+        self.assertNotIn("Sharing your live location", script)
 
     def test_area_updates_round_trip_to_live_dashboard(self):
         area = {

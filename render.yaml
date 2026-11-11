@@ -6,3 +6,8 @@ services:
     runtime: python
     plan: free
     startCommand: python server.py --host 0.0.0.0 --port $PORT
+    envVars:
+      # Generated once by Render and kept across deploys, so the private
+      # dashboard link survives service restarts and cold starts.
+      - key: ADMIN_TOKEN
+        generateValue: true

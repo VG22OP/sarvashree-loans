@@ -296,8 +296,13 @@ class LoanSiteRequestHandler(BaseHTTPRequestHandler):
 
 
 def create_server(address, store=None, admin_token=None):
+    # An explicit token wins (tests, embedders); then ADMIN_TOKEN, so a
+    # deployed restart does not silently rotate the dashboard link; then a
+    # fresh random token for local one-off runs.
     return LoanSiteServer(
-        address, store or LeadStore(), admin_token or secrets.token_urlsafe(24)
+        address,
+        store or LeadStore(),
+        admin_token or os.environ.get("ADMIN_TOKEN") or secrets.token_urlsafe(24),
     )
 
 

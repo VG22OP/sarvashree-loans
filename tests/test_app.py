@@ -1,4 +1,5 @@
 import json
+import os
 import re
 import threading
 import unittest
@@ -98,6 +99,25 @@ class LeadStoreTests(unittest.TestCase):
             {lead["session"] for lead in leads},
             {"s-00000002", "s-00000003", "s-00000004"},
         )
+
+
+class AdminTokenTests(unittest.TestCase):
+    def test_admin_token_env_var_keeps_dashboard_link_stable(self):
+        env_token = "E" * 32
+        previous = os.environ.get("ADMIN_TOKEN")
+        os.environ["ADMIN_TOKEN"] = env_token
+        try:
+            server = create_server(("127.0.0.1", 0))
+        finally:
+            if previous is None:
+                del os.environ["ADMIN_TOKEN"]
+            else:
+                os.environ["ADMIN_TOKEN"] = previous
+
+        try:
+            self.assertEqual(server.admin_token, env_token)
+        finally:
+            server.server_close()
 
 
 class HttpContractTests(unittest.TestCase):

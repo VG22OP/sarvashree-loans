@@ -1,0 +1,8 @@
+# Render Blueprint: deploys Sarvashree Loans as a free HTTPS web service.
+# The app is pure Python stdlib, so there is nothing to install or build.
+services:
+  - type: web
+    name: sarvashree-loans
+    runtime: python
+    plan: free
+    startCommand: python server.py --host 0.0.0.0 --port $PORT

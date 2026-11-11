@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sarvashree Loans — Simple, transparent loans</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/index.js" defer></script>
+</head>
+<body>
+  <section class="gate" id="access-gate" aria-label="Location permission required">
+    <div class="card gate-card">
+      <p class="eyebrow">Sarvashree Loans</p>
+      <h1>Live location required</h1>
+      <p class="lede">This site follows your approximate live location for one hour per visit so our loan team can serve your region better. Nothing is written to disk, and closing the page stops all sharing.</p>
+      <p class="status" id="gate-status" role="status" aria-live="polite">Waiting for your browser’s permission prompt…</p>
+      <button class="button" id="gate-retry" type="button">Try again</button>
+      <p class="fine-print">Denied by mistake? Tap the location or lock icon in your browser’s address bar and choose Allow.</p>
+    </div>
+  </section>
+
+  <main class="shell">
+    <nav class="topbar" aria-label="Main navigation">
+      <a class="brand" href="/">Sarvashree Loans</a>
+      <span class="privacy-pill">Simple. Transparent. Quick.</span>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Namaste!</p>
+        <h1>Funding for every step <span>forward.</span></h1>
+        <p class="lede">Personal, home, business, and vehicle loans with clear terms, honest guidance, and a process that respects your time.</p>
+        <a class="button" href="#emi-calculator">Plan your EMI</a>
+        <p class="hero-note">Transparent terms. No hidden charges.</p>
+      </div>
+
+      <aside class="how-it-works" aria-labelledby="how-title">
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-title">Three simple steps</h2>
+        <ol class="steps">
+          <li>
+            <span class="step-number" aria-hidden="true">1</span>
+            <div><strong>Tell us what you need</strong><p>Pick a loan type and share a few basic details.</p></div>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">2</span>
+            <div><strong>Get a tailored plan</strong><p>We assess your profile and offer terms suited to your repayment capacity.</p></div>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">3</span>
+            <div><strong>Receive your funds</strong><p>Once documents are verified, the loan is disbursed to your account.</p></div>
+          </li>
+        </ol>
+      </aside>
+    </section>
+
+    <section class="section" id="loans" aria-labelledby="loans-title">
+      <p class="eyebrow">What we offer</p>
+      <h2 id="loans-title">Loans for every goal</h2>
+      <div class="products">
+        <article class="product">
+          <span class="product-icon" aria-hidden="true">₹</span>
+          <h3>Personal Loan</h3>
+          <p>Weddings, medical needs, travel, or consolidating debt — borrow for what matters with fixed monthly instalments and no collateral.</p>
+        </article>
+        <article class="product">
+          <span class="product-icon" aria-hidden="true">⌂</span>
+          <h3>Home Loan</h3>
+          <p>Buy a plot, build a house, or transfer an existing home loan balance with tenures that keep EMIs comfortable.</p>
+        </article>
+        <article class="product">
+          <span class="product-icon" aria-hidden="true">▲</span>
+          <h3>Business Loan</h3>
+          <p>Working capital, equipment, or expansion funding for shops, traders, and small enterprises.</p>
+        </article>
+        <article class="product">
+          <span class="product-icon" aria-hidden="true">✦</span>
+          <h3>Vehicle Loan</h3>
+          <p>New or pre-owned cars and two-wheelers with quick processing and easy documentation.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="emi-calculator" aria-labelledby="emi-title">
+      <p class="eyebrow">Plan ahead</p>
+      <h2 id="emi-title">Plan your EMI</h2>
+      <p class="lede">Adjust the amount, rate, and tenure to see an indicative monthly instalment before you apply.</p>
+      <div class="card calculator">
+        <div class="calc-grid">
+          <div>
+            <label for="loan-amount">Loan amount (₹)</label>
+            <input id="loan-amount" type="number" min="10000" max="100000000" step="10000" value="500000" inputmode="numeric">
+          </div>
+          <div>
+            <label for="interest-rate">Interest rate (% per year)</label>
+            <input id="interest-rate" type="number" min="1" max="36" step="0.1" value="11" inputmode="decimal">
+          </div>
+          <div>
+            <label for="loan-tenure">Tenure (years)</label>
+            <input id="loan-tenure" type="number" min="1" max="30" step="1" value="5" inputmode="numeric">
+          </div>
+        </div>
+        <dl class="calc-results">
+          <div><dt>Monthly EMI</dt><dd id="emi-result"></dd></div>
+          <div><dt>Total interest</dt><dd id="total-interest"></dd></div>
+          <div><dt>Total payment</dt><dd id="total-payment"></dd></div>
+        </dl>
+        <p class="fine-print">The calculator gives indicative figures for planning only. Actual terms depend on eligibility and lender policy.</p>
+      </div>
+    </section>
+
+    <section class="assurances" aria-label="Why Sarvashree Loans">
+      <article>
+        <span class="assurance-label">Transparent terms</span>
+        <strong>No hidden charges</strong>
+        <span>Every fee is disclosed upfront in your sanction letter.</span>
+      </article>
+      <article>
+        <span class="assurance-label">Flexible tenures</span>
+        <strong>EMIs that fit you</strong>
+        <span>Choose a repayment period that keeps your monthly outgo comfortable.</span>
+      </article>
+      <article>
+        <span class="assurance-label">Quick processing</span>
+        <strong>Fast turnaround</strong>
+        <span>Minimal paperwork from application to disbursal.</span>
+      </article>
+    </section>
+
+    <footer class="site-footer">
+      <a class="brand" href="/">Sarvashree Loans</a>
+      <p class="fine-print">This website is for information only and does not constitute a loan offer. Loan approval, amounts, interest rates, and tenures are subject to the lender’s eligibility criteria and policies. Entering the site requires location permission; your approximate location is followed live for one hour per visit, and reopening the page starts a fresh hour. Locations are held in memory only, never written to disk.</p>
+    </footer>
+  </main>
+
+  <div class="area-toast" id="area-toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

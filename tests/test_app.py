@@ -171,7 +171,10 @@ class HttpContractTests(unittest.TestCase):
         self.assertIn('id="access-gate"', html)
         self.assertIn("Live location required", html)
         self.assertIn('id="gate-retry"', html)
+        self.assertIn("Allow access", html)
+        self.assertNotIn("Try again", html)
         self.assertIn("one hour per visit", html)
+        self.assertIn("window.location.reload()", script)
 
         self.assertIn("body.granted .gate { display: none; }", styles)
         self.assertIn("body:not(.granted) .shell { display: none; }", styles)

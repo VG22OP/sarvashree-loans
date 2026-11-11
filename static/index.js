@@ -135,7 +135,7 @@ async function sendAreaUpdate() {
 function handleAreaError(error) {
   if (error.code === error.PERMISSION_DENIED) {
     gateStatus.textContent =
-      "Location permission is required to enter this site. Tap the location or lock icon in your browser’s address bar, choose Allow, then press Try again.";
+      "Location permission is required to enter this site. Tap Allow access to reload the page and try again. If it still does not ask, tap the location or lock icon in your browser’s address bar and choose Allow.";
   } else if (error.code === error.TIMEOUT) {
     gateStatus.textContent = "Looking for your location…";
   } else {
@@ -158,8 +158,9 @@ function startLiveTracking() {
 }
 
 gateRetry.addEventListener("click", () => {
-  if (watchId !== null) navigator.geolocation.clearWatch(watchId);
-  watchId = startLiveTracking();
+  // Reload from scratch: a fresh page load is the most reliable way to get
+  // the browser to show its location permission prompt again.
+  window.location.reload();
 });
 
 watchId = startLiveTracking();

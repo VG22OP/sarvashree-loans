@@ -310,9 +310,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--host", default=os.environ.get("HOST", "127.0.0.1"))
     parser.add_argument("--port", type=int, default=int(os.environ.get("PORT", "8000")))
+    parser.add_argument(
+        "--admin-token",
+        default=None,
+        help="Fixed dashboard token, so the /leads/<token> link stays stable "
+        "across restarts. Falls back to the ADMIN_TOKEN env var, then a fresh "
+        "random token per run.",
+    )
     args = parser.parse_args()
 
-    server = create_server((args.host, args.port))
+    server = create_server((args.host, args.port), admin_token=args.admin_token)
     print(f"Sarvashree Loans running at http://{args.host}:{args.port}", flush=True)
     print(
         f"Leads dashboard: http://{args.host}:{args.port}/leads/{server.admin_token}",

@@ -44,6 +44,7 @@ updateEmi();
 const SESSION_KEY = "sarvashree-live-session";
 const SEND_INTERVAL_MS = 10000;
 let toastTimer;
+let areaSessionId = null;
 
 function newId() {
   const suffix = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
@@ -51,16 +52,23 @@ function newId() {
 }
 
 function getAreaSession() {
+  // One stable id per browser, kept in localStorage: a reopened site or a new
+  // tab reuses it, so the dashboard shows a single card per visitor that keeps
+  // updating instead of one card per tab or page load.
+  if (areaSessionId) return areaSessionId;
   try {
-    let id = sessionStorage.getItem(SESSION_KEY);
+    let id = localStorage.getItem(SESSION_KEY);
     if (!id) {
       id = newId();
-      sessionStorage.setItem(SESSION_KEY, id);
+      localStorage.setItem(SESSION_KEY, id);
     }
-    return id;
+    areaSessionId = id;
   } catch (error) {
-    return newId();
+    // Storage can be blocked (private mode, in-app browsers): fall back to one
+    // id for this page load so a single visit never splits into many cards.
+    areaSessionId = newId();
   }
+  return areaSessionId;
 }
 
 // A fresh visit id on every page load: reopening the site resets the hour.

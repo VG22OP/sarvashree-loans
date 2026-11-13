@@ -1,7 +1,11 @@
 import json
 import os
 import re
+import socket
+import subprocess
+import sys
 import threading
+import time
 import unittest
 import urllib.error
 import urllib.request
@@ -334,6 +338,67 @@ class HttpContractTests(unittest.TestCase):
         self.assertIn('document.getElementById("loan-amount")', script)
         self.assertIn('document.getElementById("emi-result")', script)
         self.assertIn('addEventListener("input", updateEmi)', script)
+
+    def test_visitor_session_id_is_stable_per_browser(self):
+        script = (ROOT / "static" / "index.js").read_text(encoding="utf-8")
+
+        # One dashboard card per visitor: the visitor id must persist across
+        # tabs and page loads (localStorage, not per-tab sessionStorage), and
+        # blocked storage must still keep one id for the whole page load
+        # instead of minting a new one on every location ping.
+        self.assertIn("localStorage.getItem(SESSION_KEY)", script)
+        self.assertIn("localStorage.setItem(SESSION_KEY", script)
+        self.assertNotIn("sessionStorage", script)
+
+
+class CommandLineTests(unittest.TestCase):
+    def test_admin_token_argument_keeps_dashboard_link_stable(self):
+        token = "F" * 32
+        with socket.socket() as probe:
+            probe.bind(("127.0.0.1", 0))
+            port = probe.getsockname()[1]
+
+        process = subprocess.Popen(
+            [
+                sys.executable,
+                str(ROOT / "server.py"),
+                "--host", "127.0.0.1",
+                "--port", str(port),
+                "--admin-token", token,
+            ],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        try:
+            deadline = time.monotonic() + 5
+            while True:
+                try:
+                    with urllib.request.urlopen(
+                        f"http://127.0.0.1:{port}/leads/{token}", timeout=1
+                    ):
+                        break
+                except urllib.error.HTTPError:
+                    break  # The server is up; the asserts below judge it.
+                except OSError:
+                    if time.monotonic() > deadline:
+                        self.fail("The server did not start within 5 seconds.")
+                    time.sleep(0.1)
+
+            with urllib.request.urlopen(
+                f"http://127.0.0.1:{port}/leads/{token}", timeout=2
+            ) as response:
+                self.assertEqual(response.status, 200)
+                self.assertIn("Live visitor locations", response.read().decode("utf-8"))
+
+            with self.assertRaises(urllib.error.HTTPError) as caught:
+                urllib.request.urlopen(
+                    f"http://127.0.0.1:{port}/leads/{WRONG_TOKEN}", timeout=2
+                )
+            self.assertEqual(caught.exception.code, 404)
+            caught.exception.close()
+        finally:
+            process.terminate()
+            process.wait(timeout=5)
 
 
 if __name__ == "__main__":

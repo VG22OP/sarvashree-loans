@@ -7,7 +7,9 @@ services:
     plan: free
     startCommand: python server.py --host 0.0.0.0 --port $PORT
     envVars:
-      # Generated once by Render and kept across deploys, so the private
-      # dashboard link survives service restarts and cold starts.
+      # Fixed dashboard token so the private /leads/<token> link is
+      # deterministic and identical to the local instance's (the local
+      # restart command pins the same value via --admin-token). Render
+      # keeps the env var across restarts and cold starts.
       - key: ADMIN_TOKEN
-        generateValue: true
+        value: lj0x3bWrq5sYMSv486XbMxEet8svhd_x
